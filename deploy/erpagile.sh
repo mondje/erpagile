@@ -40,12 +40,12 @@ action() {
   case "$1" in
     start) say "Démarrage"; compose up -d; wait_ready ;;
     stop) say "Arrêt"; compose stop ;;
-    restart) say "Redémarrage"; compose restart php worker web; wait_ready ;;
+    restart) say "Redémarrage"; compose restart php worker scheduler web; wait_ready ;;
     status) compose ps ;;
-    logs) compose logs -f --tail=200 php worker web caddy ;;
+    logs) compose logs -f --tail=200 php worker scheduler web caddy ;;
     update)
       say "Sauvegarde avant mise à jour"; console erpagile:backup --keep=30
-      say "Nouvelles images"; compose pull php worker web
+      say "Nouvelles images"; compose pull php worker scheduler web
       say "Redémarrage (la base est mise à niveau au démarrage)"; compose up -d --remove-orphans
       wait_ready ;;
     upgrade) say "Mise à niveau de la base et des modules"; console erpagile:upgrade ;;

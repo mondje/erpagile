@@ -72,21 +72,21 @@ while true; do
         PREVIOUS=$(sed -n 's/^ERP_VERSION=//p' .env | head -n 1)
         if run_step backup compose exec -T php php bin/console erpagile:backup --keep=30 \
           && run_step version set_version \
-          && run_step pull compose pull php worker web \
-          && run_step restart compose up -d --remove-orphans php worker web caddy \
+          && run_step pull compose pull php worker scheduler web \
+          && run_step restart compose up -d --remove-orphans php worker scheduler web caddy \
           && run_step check wait_ready; then
           write_status "done" ""
         else
           # Retour à la version précédente des images ; la sauvegarde reste dans var/backups.
           if [ -n "$VERSION" ] && [ -n "$PREVIOUS" ]; then
             sed -i "s/^ERP_VERSION=.*/ERP_VERSION=$PREVIOUS/" .env
-            compose up -d php worker web >> "$EXCHANGE/updater.log" 2>&1
+            compose up -d php worker scheduler web >> "$EXCHANGE/updater.log" 2>&1
           fi
           write_status failed "$(tail -n 5 "$EXCHANGE/updater.log")"
         fi
         ;;
       restart)
-        if run_step restart compose restart php worker web && run_step check wait_ready; then
+        if run_step restart compose restart php worker scheduler web && run_step check wait_ready; then
           write_status "done" ""
         else
           write_status failed "$(tail -n 5 "$EXCHANGE/updater.log")"

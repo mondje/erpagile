@@ -72,6 +72,20 @@ services:
       - app_var:/var/www/app/var
     depends_on: [php]
 
+  # Tâches automatiques (sauvegarde de la nuit, licence, entretiens, loyers,
+  # relances…) : un passage par minute, réglages dans Administration › Serveur.
+  scheduler:
+    image: ${IMAGE_REGISTRY:-ghcr.io/mondje/erpagile}/php:${ERP_VERSION:-stable}
+    restart: unless-stopped
+    command: ["php", "bin/console", "erpagile:scheduler:work", "--time-limit=3600"]
+    environment: *app-env
+    volumes:
+      - uploads:/var/www/app/public/uploads
+      - modules:/var/www/app/src/Modules
+      - jwt:/var/www/app/config/jwt
+      - app_var:/var/www/app/var
+    depends_on: [php]
+
   database:
     image: postgres:16-alpine
     restart: unless-stopped
