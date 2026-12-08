@@ -14,6 +14,7 @@ x-app-env: &app-env
   MAILER_FROM: ${MAILER_FROM:-ERP Agile <no-reply@localhost>}
   APP_FRONTEND_URL: ${PUBLIC_URL:-http://localhost}
   APP_DOWNLOADS_URL: ${DOWNLOADS_URL:-https://github.com/mondje/erpagile/releases/latest}
+  APP_PRODUCT_SITE: ${PRODUCT_SITE:-https://github.com/mondje/erpagile}
   CORS_ALLOW_ORIGIN: ${CORS_ALLOW_ORIGIN:-^$}
   TRUSTED_PROXIES: 127.0.0.1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16
   MARKETPLACE_URL: ${MARKETPLACE_URL:-}
@@ -21,6 +22,10 @@ x-app-env: &app-env
   MARKETPLACE_PUBLIC_KEYS: ${MARKETPLACE_PUBLIC_KEYS:-}
   MESSENGER_TRANSPORT_DSN: redis://redis:6379/messages
   UPDATER_ENABLED: ${UPDATER_ENABLED:-0}
+  # Public demonstration instance (reset every night): see docs/DEPLOIEMENT.md.
+  DEMO_MODE: ${DEMO_MODE:-0}
+  DEMO_PASSWORD: ${DEMO_PASSWORD:-}
+  DEMO_RESET_AT: ${DEMO_RESET_AT:-03:00}
 
 services:
   # Entrée unique : HTTPS automatique (Let's Encrypt) quand un nom de domaine
